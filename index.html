@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Create a Mojang Account (Mockup)</title>
+
+<style>
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #e9e9e9;
+    margin: 0;
+    padding: 0;
+}
+
+.header {
+    background: #ffffff;
+    border-bottom: 1px solid #ccc;
+    padding: 15px 40px;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: bold;
+    color: #e76f00;
+}
+
+.container {
+    background: #ffffff;
+    width: 520px;
+    margin: 40px auto;
+    padding: 30px;
+    border: 1px solid #ccc;
+}
+
+h1 {
+    margin-top: 0;
+    font-size: 24px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #aaa;
+    font-size: 14px;
+}
+
+button {
+    margin-top: 25px;
+    width: 100%;
+    padding: 12px;
+    background: #6bbf3d;
+    border: 1px solid #4a8f2b;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5aaa34;
+}
+
+.footer {
+    text-align: center;
+    font-size: 12px;
+    color: #777;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="logo">MOJANG</div>
+</div>
+
+<div class="container">
+    <h1>Create a Mojang Account</h1>
+    <p>Sign up to start your Minecraft adventure!</p>
+
+    <label>Email Address</label>
+    <input type="email" id="email" placeholder="you@example.com">
+
+    <label>Username (in-game name)</label>
+    <input type="text" id="username" placeholder="Steve123">
+
+    <label>Password</label>
+    <input type="password" id="password">
+
+    <label>Repeat Password</label>
+    <input type="password" id="password2">
+
+    <button onclick="sendEmail()">
+        Register Account
+    </button>
+</div>
+
+<div class="footer">
+    © 2011 Mojang AB • Mockup Project
+</div>
+
+<script>
+function sendEmail() {
+    var email = document.getElementById('email').value;
+    var username = document.getElementById('username').value;
+    var body = `Hello,\n\nThis is a mock registration for ${username}.\n\nThanks!`;
+    
+    if (!email) {
+        alert('Please enter an email!');
+        return;
+    }
+    
+    window.location.href = `mailto:${email}?subject=Mojang Account Registration&body=${encodeURIComponent(body)}`;
+}
+</script>
+
+</body>
+</html>
